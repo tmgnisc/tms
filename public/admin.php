@@ -1,5 +1,8 @@
 <?php
-session_start();
+// Start session if not already started
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 if(!isset($_SESSION['user_id']) || !in_array($_SESSION['role'], ['admin', 'superadmin'])){
     header('Location: /tms/');
     exit;

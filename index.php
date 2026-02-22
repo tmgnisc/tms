@@ -4,8 +4,10 @@
  * This file handles routing from http://localhost/tms/
  */
 
-// Start session
-session_start();
+// Start session if not already started
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 // Get the request URI and remove query string
 $request_uri = strtok($_SERVER['REQUEST_URI'], '?');

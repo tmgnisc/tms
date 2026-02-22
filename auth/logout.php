@@ -1,6 +1,9 @@
 <?php
 header('Content-Type: application/json; charset=utf-8');
-session_start();
+// Start session if not already started
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 $_SESSION = [];
 if (ini_get('session.use_cookies')) {
     $params = session_get_cookie_params();
