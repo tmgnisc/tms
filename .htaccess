@@ -1,0 +1,32 @@
+# Task Management System - URL Rewriting Rules
+
+# Prevent directory listing
+Options -Indexes +FollowSymLinks
+
+# Enable rewrite engine
+RewriteEngine On
+
+# Base directory
+RewriteBase /tms/
+
+# If file or directory exists, serve it directly
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Route to root index.php for handling
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# Security: Deny access to config and other sensitive directories
+<FilesMatch "^(config|includes|sql|scripts)">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Set default index file (priority order)
+DirectoryIndex index.php index.html
+
+# Prevent access to sensitive files
+<FilesMatch "\.(env|log|sql|md)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
